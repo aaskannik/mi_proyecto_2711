@@ -58,3 +58,16 @@ for venta in ventas_limpias:
     else:
         ventas_result.append(venta)
 print(f'Ventas descartadas: {len(ventas_descart)} | Ventas result: {ventas_result}')
+
+ingreso_total = 0
+
+for venta in ventas_result:
+    precio = float(venta[3])
+    cantidad = int(venta[4])
+
+    ingreso_total += precio * cantidad
+print("Ingreso total:", ingreso_total)
+
+ticket_promedio = ingreso_total / len(ventas_result)
+print("Ticket promedio:", ticket_promedio)
+
