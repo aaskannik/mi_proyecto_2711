@@ -71,3 +71,21 @@ print("Ingreso total:", ingreso_total)
 ticket_promedio = ingreso_total / len(ventas_result)
 print("Ticket promedio:", ticket_promedio)
 
+ingresos_productos = {}
+
+for venta in ventas_result:
+    producto = venta[1]
+    precio = float(venta[3])
+    cantidad = int(venta[4])
+
+    ingresos = precio * cantidad
+
+    if producto in ingresos_productos:
+        ingresos_productos[producto] += ingresos
+    else:
+        ingresos_productos[producto] = ingresos
+
+producto_top = max(ingresos_productos, key=ingresos_productos.get)
+
+print("Producto con mayores ingresos:", producto_top)
+print("Ingresos generados:", ingresos_productos[producto_top])
